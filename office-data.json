@@ -42,6 +42,18 @@
     {"time": "16:00", "end": "17:00", "label": "상가 현장 미팅 — 점포 소개", "bucket": "객사/상가", "stage": "미팅", "owner": "02"}
   ],
   "today_note": "11:00에 계약·실측·잔금 3건이 겹칩니다. 이동 동선 순서(사무실 실측 → 계약 → 잔금)를 09:30까지 확정해야 합니다.",
+  "tools": {
+    "calendars": [
+      "내 캘린더", "[예정 일정] Planned", "[진행 중] In Progress", "[완료 일정] Completed",
+      "[미팅 기록] Meeting Logs", "[통화 기록] Call Logs", "[취소 보류] Cancelled", "대한민국의 휴일"
+    ],
+    "task_lists": [
+      {"name": "To Do (할 일)", "count": 42, "state": "활성"},
+      {"name": "Feed Back (회신 대기)", "count": 0, "state": "활성"},
+      {"name": "Update (레거시)", "count": 4, "state": "동결"}
+    ],
+    "note": "노션은 읽기 전용으로 동결, 구글 시트 원장은 만들지 않습니다. 캘린더 8개는 삭제·통합·이름 변경 없이 그대로 씁니다."
+  },
   "venues": [
     {
       "key": "gaeksa",
