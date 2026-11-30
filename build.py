@@ -16,6 +16,8 @@ tpl = (ROOT / "index.template.html").read_text(encoding="utf-8")
 assets = ROOT / "assets"
 assets.mkdir(exist_ok=True)
 im = Image.open(SRC_IMG).convert("RGB")
+# 도면 영역만 남기고 상단 타이틀 카드·하단 탭바를 잘라낸다
+im = im.crop((0, 312, 941, 1372))
 
 map_web = im.resize((760, round(760 * im.height / im.width)), Image.LANCZOS)
 map_web.save(assets / "office-map.jpg", "JPEG", quality=82, optimize=True, progressive=True)
