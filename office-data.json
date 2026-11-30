@@ -1,0 +1,221 @@
+{
+  "meta": {
+    "generated_at": "2026-12-01T01:20:00+09:00",
+    "generated_label": "12/1(화) 01:20 기준",
+    "workflow": "BROTHER OS v1.0 · 2거점 × 8채널 × 4비서",
+    "workflow_doc": "downloads/brother-workflow-final-20261201.md",
+    "sources": ["Google Tasks · To Do (읽기 전용)", "Google Calendar 8개 (읽기 전용)"],
+    "refresh_rule": "비서가 office-data.json만 갱신하면 이 화면이 그대로 따라옵니다. 06:08 아침 브리핑 · 21:00 하루 마감 때 갱신.",
+    "privacy": "실명·연락처·주민번호·계좌번호·상세 번지·계약서 원본은 담지 않습니다. 매물번호·카테고리·동네명·단계·건수만 표시."
+  },
+  "signal": {
+    "schedules_today": 8,
+    "schedules_timed": 7,
+    "tasks_active": 42,
+    "tasks_done": 47,
+    "tasks_total": 89,
+    "due_today": 10,
+    "feedback_waiting": 0,
+    "legacy_frozen": 4,
+    "approvals_pending": 0,
+    "agents": [
+      {"id": "01", "name": "브로", "status": "ok", "label": "정상"},
+      {"id": "02", "name": "아이폰", "status": "ok", "label": "정상"},
+      {"id": "03", "name": "씨스터", "status": "reauth", "label": "재인증 대기"},
+      {"id": "04", "name": "신규", "status": "waiting", "label": "연결 대기"}
+    ]
+  },
+  "buckets": [
+    {"key": "객사/상가", "owner": "02", "count": 24, "due_today": 6, "accent": "#C4F568"},
+    {"key": "객사/숙박", "owner": "01", "count": 5, "due_today": 0, "accent": "#7cc4ff"},
+    {"key": "건물·토지/개발", "owner": "03", "count": 11, "due_today": 3, "accent": "#ffb86b"},
+    {"key": "신시가지/주거", "owner": "04", "count": 2, "due_today": 1, "accent": "#d79bff"}
+  ],
+  "today": [
+    {"time": "09:00", "end": "09:30", "label": "주택 매매 촬영 — 매도자 현장", "bucket": "건물·토지/개발", "stage": "촬영", "owner": "03"},
+    {"time": "10:00", "end": "10:30", "label": "사무실 면적 실측 — 상가 임차 희망", "bucket": "객사/상가", "stage": "실측", "owner": "02"},
+    {"time": "종일", "end": "", "label": "상가 계약서 작성 — 계약금 수령", "bucket": "객사/상가", "stage": "계약", "owner": "02"},
+    {"time": "11:00", "end": "11:30", "label": "인테리어 실측 — 신규 입주자·건물주 동석", "bucket": "객사/상가", "stage": "실측", "owner": "02"},
+    {"time": "11:00", "end": "11:30", "label": "상가 계약 예정 — 한옥체험업 제안 건", "bucket": "객사/숙박", "stage": "계약", "owner": "01"},
+    {"time": "11:00", "end": "12:00", "label": "잔금·임대차계약서 작성 — 웨딩거리 점포", "bucket": "객사/상가", "stage": "잔금", "owner": "02"},
+    {"time": "15:00", "end": "15:30", "label": "객사 현장 미팅·촬영", "bucket": "객사/상가", "stage": "미팅", "owner": "02"},
+    {"time": "16:00", "end": "17:00", "label": "상가 현장 미팅 — 점포 소개", "bucket": "객사/상가", "stage": "미팅", "owner": "02"}
+  ],
+  "today_note": "11:00에 계약·실측·잔금 3건이 겹칩니다. 이동 동선 순서(사무실 실측 → 계약 → 잔금)를 09:30까지 확정해야 합니다.",
+  "venues": [
+    {
+      "key": "gaeksa",
+      "name": "객사 본점",
+      "sub": "현재 주력 · 가동 중",
+      "status": "가동 중",
+      "cats": [
+        "상가 임대·양도(권리금) — 객사·객리단길·웨리단길·고사동·다가동·경원동",
+        "숙박업 — 외도민·호스텔·일반숙박·한옥체험 → 로텔·모텔 확장",
+        "건물 매매",
+        "토지 매매 + 용도·인허가 검토 → 기획·개발 제안"
+      ]
+    },
+    {
+      "key": "sinsigaji",
+      "name": "신시가지 사무실",
+      "sub": "추후 오픈 · 잠정",
+      "status": "준비 중",
+      "cats": [
+        "상가·오피스 중개",
+        "건물 매매",
+        "아파트·오피스텔 임대/매매 주력",
+        "주거 수요 매칭 · 시세 리서치"
+      ]
+    }
+  ],
+  "venue_note": "말머리는 지역이 아니라 담당 버킷 기준입니다. 신시가지 상가는 [객사/상가](AI 02), 제주·김제 등 외지 아파트는 [신시가지/주거](AI 04).",
+  "channels": [
+    {"no": "①", "name": "홈페이지", "owner": "대표님 직접", "owner_type": "me", "rule": "출발점. 말머리·비공개 조건 메모(권리금·상세주소·특약)를 여기서 확정"},
+    {"no": "①′", "name": "인스타그램", "owner": "대표님 직접", "owner_type": "me", "rule": "@store.jeonju 게시"},
+    {"no": "②", "name": "이실장(네이버부동산)", "owner": "비서 자동", "owner_type": "ai", "rule": "검수 대기 시간이 길어 가장 먼저. 매물장 작성 → 광고·결제는 대표님 마지막 결정"},
+    {"no": "③", "name": "당근부동산", "owner": "비서 자동", "owner_type": "ai", "rule": "같은 날 등록. 권리금 비공개(0원/협의), 권리금·상세주소 문의는 현장 미팅 유도"},
+    {"no": "④", "name": "디스코", "owner": "비서 자동", "owner_type": "ai", "rule": "건물·토지·대형 상가만 선택. 소형 점포는 생략"},
+    {"no": "⑤", "name": "블로그 1곳", "owner": "비서 자동", "owner_type": "ai", "rule": "매물 1건 = 블로그 1곳·카테고리 1곳. 중복 게시 금지, 모호하면 대표님 확인"},
+    {"no": "⑥", "name": "쓰레드", "owner": "비서 자동", "owner_type": "ai", "rule": "일 1건 이하. 매물 소개보다 상권·현장 이야기"},
+    {"no": "⑥′", "name": "유튜브", "owner": "비서 자동", "owner_type": "ai", "rule": "주 2~3건 선별"}
+  ],
+  "status_legend": [
+    {"key": "홈", "label": "홈페이지", "meaning": ""},
+    {"key": "인", "label": "인스타그램", "meaning": ""},
+    {"key": "이", "label": "이실장", "meaning": ""},
+    {"key": "당", "label": "당근", "meaning": ""},
+    {"key": "디", "label": "디스코", "meaning": ""},
+    {"key": "블", "label": "블로그", "meaning": ""},
+    {"key": "쓰", "label": "쓰레드", "meaning": ""},
+    {"key": "유", "label": "유튜브", "meaning": ""}
+  ],
+  "status_example": "홈O 인X 이X 당X 디- 블X 쓰- 유-",
+  "status_values": [
+    {"v": "O", "meaning": "완료"},
+    {"v": "X", "meaning": "예정"},
+    {"v": "-", "meaning": "이 매물 대상 아님"}
+  ],
+  "status_note": "갱신은 X → O만. 계약·잔금이 끝나면 24시간 안에 [24h내림] 태스크로 전환해 전 채널을 X로 바꾸고, 내림 확인 후 O로 마감합니다.",
+  "agents": [
+    {
+      "id": "01",
+      "name": "브로",
+      "account": "@widonggyeong8",
+      "room": "CEO · Stay 겸임",
+      "role": "총괄 · 객사 숙박업 · 토지/기획개발 총괄",
+      "status": "ok",
+      "status_label": "정상",
+      "buckets": ["객사/숙박"],
+      "tasks": 5,
+      "due_today": 0,
+      "routine": ["06:08 아침 브리핑", "21:00 하루 마감"],
+      "channels": ["쓰레드", "STAY(brother_store)", "홈페이지 감수"],
+      "followup": ["놓친 콜백 전수 대조", "Call/Meeting Logs 정리"],
+      "tools": ["캘린더·태스크 총괄"],
+      "detail": "외도민·호스텔·한옥체험 중심에 로텔·모텔 확장을 붙이고, 토지 매매 → 용도·인허가 검토 → 개발 제안까지 한 묶음으로 총괄합니다. 하루 마감 때 비토·PLAUD·놓친 콜백을 대조합니다.",
+      "today": [
+        {"time": "11:00", "label": "한옥체험업 제안 건 상가 계약 (객사)"}
+      ],
+      "note": ""
+    },
+    {
+      "id": "02",
+      "name": "아이폰",
+      "account": "@widonggyeong7",
+      "room": "Commercial",
+      "role": "객사·신시가지 상가·오피스",
+      "status": "ok",
+      "status_label": "정상",
+      "buckets": ["객사/상가"],
+      "tasks": 24,
+      "due_today": 6,
+      "routine": ["09:30 매물 픽업"],
+      "channels": ["이실장", "당근", "brother_investment"],
+      "followup": ["계약 후 24h 광고 내림"],
+      "tools": ["매물 등록 파이프라인"],
+      "detail": "그날 올릴 매물을 확정해 ②이실장 → ③당근 → ⑤상가 블로그 순서로 올리고, 상태표를 X → O로 갱신합니다. 권리금은 현장 안내 원칙을 지킵니다.",
+      "today": [
+        {"time": "10:00", "label": "사무실 면적 실측 (상가)"},
+        {"time": "종일", "label": "상가 계약서 작성 · 계약금 수령"},
+        {"time": "11:00", "label": "인테리어 실측 (신규 입주자·건물주)"},
+        {"time": "11:00", "label": "잔금·임대차계약서 작성 (웨딩거리 점포)"},
+        {"time": "15:00", "label": "객사 현장 미팅·촬영"},
+        {"time": "16:00", "label": "상가 현장 미팅 (점포 소개)"}
+      ],
+      "note": "11:00 3건 겹침 — 동선 확정 필요."
+    },
+    {
+      "id": "03",
+      "name": "씨스터",
+      "account": "@ssiseuteo9",
+      "room": "Building",
+      "role": "건물·토지 매매 · 숙박/개발 인허가 · L3 리스크 심사",
+      "status": "reauth",
+      "status_label": "구글 재인증 대기",
+      "buckets": ["건물·토지/개발"],
+      "tasks": 11,
+      "due_today": 3,
+      "routine": ["11대 체크리스트 심사"],
+      "channels": ["디스코", "brother_budongsan"],
+      "followup": ["계약·법무·인허가 서류", "실거래신고 30일 · 법정서류 3년"],
+      "tools": ["문서·심사"],
+      "detail": "건물·토지 매매와 숙박·개발 인허가, 용도변경, 계약·법무 리스크 심사를 맡습니다. 재인증 전까지는 AI 01·04의 요약본으로 심사안·원고를 만들어 1호에게 넘깁니다.",
+      "today": [
+        {"time": "09:00", "label": "주택 매매 촬영 (매도자 현장)"}
+      ],
+      "note": "재인증 전 — 심사안·원고는 AI 01 경유로 전달."
+    },
+    {
+      "id": "04",
+      "name": "신규",
+      "account": "@hansujin89",
+      "room": "Studio",
+      "role": "신시가지 주거(아파트·오피스텔)",
+      "status": "waiting",
+      "status_label": "계정 연결 대기",
+      "buckets": ["신시가지/주거"],
+      "tasks": 2,
+      "due_today": 1,
+      "routine": ["낮 AI 01 한도 버퍼"],
+      "channels": ["주거 이실장·당근 보조", "인스타·블로그 초안"],
+      "followup": ["계약 후 7일·30일 사후관리"],
+      "tools": ["apt-viewer", "상권·시세 리서치"],
+      "detail": "아파트·오피스텔 임대/매매와 주거 수요 매칭을 맡습니다. 연결이 끝나면 신시가지 주거 태스크를 즉시 넘겨받습니다.",
+      "today": [
+        {"time": "오늘", "label": "주거 수정계약서 발송 확인 (오늘 마감)"}
+      ],
+      "note": "tokyocoperation@gmail.com 연결 대기."
+    }
+  ],
+  "ai_rooms": [
+    {
+      "id": "gemini",
+      "name": "제미나이실",
+      "sub": "Gemini Notebook · Google AI Pro",
+      "uses": ["전주 상권·조례·인허가 노트북 (소스 고정)", "현장 3시간 녹취 → 조건·약속·다음액션 표", "이동 중 '오늘 볼 매물' 오디오 브리핑"],
+      "prompt": "[브라더부동산 비식별 리서치 · 제미나이]\n너는 전주 상업용 부동산 중개 실무를 돕는 리서치 조수다. 아래 규칙을 지켜라.\n1) 내가 주는 자료는 비식별 상태다. 실명·연락처·상세 번지·계약서 원본은 없다.\n2) 모든 답변에 근거(자료명·조항 번호·날짜)를 붙이고, 자료에 없으면 '자료 없음'이라고 쓴다.\n3) 전주시 조례·인허가(숙박업·한옥체험업·용도변경)는 조항 번호까지 적는다.\n4) 형식: 결론 3줄 → 근거 → 현장에서 확인할 것.\n질문: 객사 권역 상가 점포를 한옥체험업으로 돌릴 때 필요한 인허가 순서와 조례상 제한, 그리고 이웃 점포 민원이 자주 나는 지점을 정리해 줘."
+    },
+    {
+      "id": "claude",
+      "name": "클로드실",
+      "sub": "Claude Projects · Artifacts · Claude Pro",
+      "uses": ["계약서·등기·건축물대장 3단 대조 특약 리스크", "손님에게 링크로 주는 권리금 회수·수익률 계산기", "담백한 칼럼·쓰레드 문체 프로젝트"],
+      "prompt": "[브라더부동산 비식별 계약 검토 · 클로드]\n너는 상가 임대차·권리금 계약 검토 보조다. 아래 세 요약(계약서·등기·건축물대장, 모두 비식별)을 대조해 ① 임차 개시일·잔금일 불일치 ② 본문-특약 충돌 ③ 권리금·시설비 산정 누락 ④ 원상복구·명도 조항 리스크만 표로 뽑아라. 각 항목에 근거 조항과 수정 문구 대안 1줄을 붙이고, 확인되지 않은 사실은 '확인 필요'로 표시한다.\n그다음 Artifact로 '권리금 회수 기간·손익분기 계산기'를 만들어라. 입력: 보증금·월세·권리금·예상 월매출·원가율·기타 고정비. 출력: 회수 개월, 손익분기 매출, 3년 총비용. 실명·연락처 입력란은 만들지 않는다."
+    },
+    {
+      "id": "chatgpt",
+      "name": "GPT실",
+      "sub": "ChatGPT Projects · Voice · Canvas",
+      "uses": ["운전 중 Voice 협상 리허설·코칭", "매물 1건 = 프로젝트 1개 (현장 변수 누적)", "실거래 CSV 차트·한글 카드뉴스 초안"],
+      "prompt": "[브라더부동산 비식별 협상 리허설 · 챗GPT]\n너는 까다로운 상가 임대인 역할로 협상 리허설 상대를 해라.\n조건: 보증금·월세는 내가 제시한 범위 안에서만 움직이고, 권리금과 상세주소는 끝까지 캐묻지 않는다. 3턴마다 내 협상 태도를 1~5점으로 평가하고 더 나은 한 문장을 제시하라. 마지막에 내가 실제로 보낼 문자 3줄을 담백한 문체로 정리하라(감사 인사·미사여구 없이).\n시작 조건: 객사 권역 15평 점포, 보증금·월세 협의 중, 인테리어 승계 조건 포함. 상대는 조건을 흘리지 않고 버틴다."
+    }
+  ],
+  "staging_note": "외부 AI가 만든 결과물은 바로 고객·블로그·캘린더에 반영하지 않습니다. Staging에 두고 내부 비서가 사실·규정을 교차검토한 뒤 결재 대기로 올리고, 대표님 승인 후에만 실제 반영합니다.",
+  "links": [
+    {"name": "Google 캘린더", "url": "https://calendar.google.com/calendar/u/0/r", "desc": "오늘 일정·Planned", "state": "live"},
+    {"name": "Google 태스크", "url": "https://tasks.google.com/", "desc": "할 일 42 · 회신 대기 0", "state": "live"},
+    {"name": "이실장 매물장", "url": "https://www.aipartner.com/", "desc": "② 네이버부동산 등록", "state": "live"},
+    {"name": "당근 파트너센터", "url": "https://business.daangn.com/", "desc": "③ 당근부동산", "state": "live"},
+    {"name": "apt-viewer", "url": "", "desc": "아파트 매물 뷰어 — 아직 GitHub Pages 미배포", "state": "soon"}
+  ]
+}
