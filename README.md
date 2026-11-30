@@ -3,8 +3,9 @@
 브라더부동산(전주 상업용 부동산 중개) 4비서 운영 관제판입니다.
 `BROTHER OS v1.0` — 2거점 × 8채널 × 4비서 × 캘린더 8개 + 태스크 2리스트 기준.
 
-- 배포: https://tokyocoperation-sketch.github.io/brother-office/
+- 배포: https://tokyocoperation-sketch.github.io/brother-office/ *(저장소 생성 권한이 열린 뒤 `bash deploy.sh`로 활성화)*
 - 폰 홈화면에 추가하면 앱처럼 열립니다(iOS Safari 공유 → 홈 화면에 추가 / Android Chrome → 앱 설치).
+- **배포 전에도 쓸 수 있는 단일 파일**: `downloads/brother-ai-office.html` (이미지·데이터 인라인, 파일로 바로 열림).
 
 ## 구조
 
@@ -33,7 +34,15 @@
 ## 빌드
 
 ```bash
-python3 build.py   # index.template.html + office-data.json -> index.html
+python3 build.py   # index.template.html + office-data.json -> index.html, downloads/brother-ai-office.html
 ```
 
 `office-data.json`만 직접 고치는 경우에는 빌드 없이 커밋해도 됩니다(화면이 JSON을 읽습니다).
+
+## 배포
+
+```bash
+bash deploy.sh     # 저장소 생성(또는 확인) + push + Pages 활성화 + 200 확인
+```
+
+필요 권한: Pickle GitHub 연결에 **저장소 생성**과 **Pages** 권한. 둘 중 하나라도 없으면 스크립트가 안내를 출력하고 멈춥니다.

@@ -217,7 +217,7 @@ section{margin-bottom:30px;scroll-margin-top:104px}
 .svals b{color:var(--txt)}
 
 /* ---------- 오피스 플로어 ---------- */
-.floor{display:grid;grid-template-columns:1fr;gap:14px}
+.floor{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
 .mapwrap{
   position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);
   background:#e9e0d0;box-shadow:inset 0 0 60px rgba(0,0,0,.35);
@@ -238,7 +238,7 @@ section{margin-bottom:30px;scroll-margin-top:104px}
   font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:5px;white-space:nowrap}
 .badges{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
 .badge{font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:var(--panel)}
-.booths{display:grid;grid-template-columns:1fr;gap:10px}
+.booths{display:grid;grid-template-columns:1fr;gap:10px;align-items:start}
 .booth{
   background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
   padding:14px;position:relative;overflow:hidden;transition:.18s;
@@ -346,6 +346,11 @@ footer b{color:var(--muted);font-weight:700}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- responsive ---------- */
+@media (max-width:719px){
+  .sec-head{flex-wrap:wrap;row-gap:2px}
+  .sec-head h2{flex:1 1 auto}
+  .sec-head .hint{flex:1 1 100%;margin-left:0;text-align:left;order:9;font-size:11px}
+}
 @media (min-width:720px){
   body{font-size:15px}
   main{padding:24px 24px 0}
@@ -761,7 +766,12 @@ footer b{color:var(--muted);font-weight:700}
     host.innerHTML='';
     var lines = [];
     var timed = DATA.today.filter(function(x){ return /^\d/.test(x.time); });
-    lines.push({cls:'warn', html:'<b>11:00 3건 겹침</b> — 계약·실측·잔금. 09:30까지 동선 순서 확정.'});
+    var byTime = {};
+    timed.forEach(function(x){ byTime[x.time] = (byTime[x.time]||0)+1; });
+    var overlapT = null, overlapN = 0;
+    Object.keys(byTime).forEach(function(t){ if(byTime[t] > overlapN){ overlapN = byTime[t]; overlapT = t; } });
+    var first = timed.length ? (timed[0].time + ' ' + timed[0].label.split(' — ')[0]) : '일정 없음';
+    lines.push({cls: overlapN>1?'warn':'', html:'<b>오늘 '+timed.length+'건</b> — '+esc(first)+'. '+(overlapN>1? esc(overlapT)+'에 '+overlapN+'건 겹침.' : '겹침 없음.')});
     var waits = DATA.signal.agents.filter(function(a){ return a.status!=='ok'; }).map(function(a){ return 'AI '+a.id+' '+a.name+' '+(a.status==='reauth'?'구글 재인증':'계정 연결')+' 대기'; });
     lines.push({cls:'', html:'<b>비서 연결</b> — '+(waits.length? waits.join(' · ') : '4명 모두 정상')});
     lines.push({cls:'', html:'<b>회신 대기 '+DATA.signal.feedback_waiting+'건</b> · 지연 없음. Update 레거시 '+DATA.signal.legacy_frozen+'건은 동결 유지.'});
