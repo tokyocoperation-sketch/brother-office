@@ -3,7 +3,7 @@
 브라더부동산(전주 상업용 부동산 중개) 4비서 운영 관제판입니다.
 `BROTHER OS v1.0` — 2거점 × 8채널 × 4비서 × 캘린더 8개 + 태스크 2리스트 기준.
 
-- 배포: https://tokyocoperation-sketch.github.io/brother-office/ *(저장소 생성 권한이 열린 뒤 `bash deploy.sh`로 활성화)*
+- 배포: https://tokyocoperation-sketch.github.io/brother-office/ *(GitHub Pages · main / root, 2026-12-01 배포)*
 - 폰 홈화면에 추가하면 앱처럼 열립니다(iOS Safari 공유 → 홈 화면에 추가 / Android Chrome → 앱 설치).
 - **배포 전에도 쓸 수 있는 단일 파일**: `downloads/brother-ai-office.html` (이미지·데이터 인라인, 파일로 바로 열림).
 
@@ -42,7 +42,9 @@ python3 build.py   # index.template.html + office-data.json -> index.html, downl
 ## 배포
 
 ```bash
-bash deploy.sh     # 저장소 생성(또는 확인) + push + Pages 활성화 + 200 확인
+bash deploy.sh     # 저장소 확인·push·Pages 활성화·200 확인
 ```
 
-필요 권한: Pickle GitHub 연결에 **저장소 생성**과 **Pages** 권한. 둘 중 하나라도 없으면 스크립트가 안내를 출력하고 멈춥니다.
+현재 Pages 설정: **Deploy from a branch · main · / (root)**. `.nojekyll` 포함이라 Jekyll 처리를 거치지 않습니다.
+
+Pickle GitHub 연결에는 저장소 생성·Pages 권한이 없어서, 최초 저장소 생성과 Pages 토글은 GitHub 웹에서 했습니다(2026-12-01 01:25). 이후 데이터 갱신·코드 수정은 `git push`만 하면 됩니다.
